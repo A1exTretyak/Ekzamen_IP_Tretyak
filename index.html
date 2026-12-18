@@ -1,0 +1,99 @@
+html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Форма обратной связи</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h1>Форма обратной связи</h1>
+        </div>
+        <div class="card-body">
+            <form id="form" novalidate>
+
+                <div class="field">
+                    <label for="name">Имя <span class="req">*</span></label>
+                    <input type="text" id="name" required>
+                    <div class="error">Введите имя (от 2 символов).</div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email <span class="req">*</span></label>
+                    <input type="email" id="email" required>
+                    <div class="error">Введите корректный email.</div>
+                </div>
+
+                <div class="field">
+                    <label for="topic">Тема обращения <span class="req">*</span></label>
+                    <select id="topic" required>
+                        <option value="">— Выберите —</option>
+                        <option>Вопрос</option>
+                        <option>Предложение</option>
+                        <option>Жалоба</option>
+                        <option>Другое</option>
+                    </select>
+                    <div class="error">Выберите тему.</div>
+                </div>
+
+                <div class="field">
+                    <label>Приоритет <span class="req">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio">
+                            <input type="radio" name="priority" value="Низкий" checked>
+                            <span>Низкий</span>
+                        </label>
+                        <label class="radio">
+                            <input type="radio" name="priority" value="Средний">
+                            <span>Средний</span>
+                        </label>
+                        <label class="radio">
+                            <input type="radio" name="priority" value="Высокий">
+                            <span>Высокий</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="message">Текст сообщения <span class="req">*</span></label>
+                    <textarea id="message" rows="4" maxlength="1000" required></textarea>
+                    <div class="row-between">
+                        <div class="error">Длина сообщения от 20 до 1000 символов.</div>
+                        <small class="counter"><span id="count">0</span> / 1000</small>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="file">Прикрепить файл <span class="muted">(необязательно)</span></label>
+                    <input type="file" id="file">
+                    <small class="hint">Максимальный размер — 2 МБ.</small>
+                    <div class="error">Файл больше 2 МБ.</div>
+                </div>
+
+                <div class="field checkbox">
+                    <label>
+                        <input type="checkbox" id="agree" required>
+                        <span>Согласен с правилами обработки обращений <span class="req">*</span></span>
+                    </label>
+                    <div class="error">Нужно согласие.</div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" id="submitBtn" class="btn btn-primary">Отправить</button>
+                    <button type="reset" class="btn btn-secondary">Очистить</button>
+                </div>
+            </form>
+
+            <div id="preview" class="preview"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
